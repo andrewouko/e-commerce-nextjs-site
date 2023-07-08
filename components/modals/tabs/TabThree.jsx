@@ -23,15 +23,25 @@ const TabThree = ({ updateTabIndex, completeOrder }) => {
   const chakraToast = useToast();
 
   const handleTabThree = () => {
-    paymentMethod == ""
-      ? chakraToast({
-          title: "Error",
-          description: "Please choose a payment method",
-          status: "error",
-          duration: 5000,
-          isClosable: false,
-        })
-      : completeOrder(paymentMethod);
+    if (paymentMethod == "")
+      return chakraToast({
+        title: "Error",
+        description: "Please choose a payment option",
+        status: "error",
+        duration: 5000,
+        isClosable: false,
+      });
+
+    if (paymentMethod !== "cash")
+      return chakraToast({
+        title: "Error",
+        description: "Payment option not available",
+        status: "error",
+        duration: 5000,
+        isClosable: false,
+      });
+
+    completeOrder(paymentMethod);
   };
 
   return (
